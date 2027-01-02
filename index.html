@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>CyberWatch — Security Briefing</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231c2733'/%3E%3Ctext x='8' y='12.3' font-family='Georgia' font-size='11.5' font-weight='bold' fill='%23faf8f3' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="dateline">
+        <span id="today"></span>
+        <span id="updated">Loading…</span>
+        <button id="refresh" type="button" hidden>Refresh</button>
+      </div>
+      <div class="brand">
+        <h1>CyberWatch</h1>
+        <p class="motto">The security news worth your attention, ranked around the clock.</p>
+      </div>
+      <nav class="sections" id="views">
+        <a href="#" data-view="news" class="active">Vulnerabilities &amp; Threats</a>
+        <a href="#attacks" data-view="attacks">Cyberattacks <span id="attack-count"></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="figures-band"><div class="wrap"><p class="figures" id="stats"></p></div></div>
+
+  <!-- ===================== Vulnerabilities view ===================== -->
+  <div class="wrap" id="view-news">
+    <div class="toolbar">
+      <div class="filter" id="tabs">
+        <button data-tier="critical" class="active">Critical</button>
+        <button data-tier="high">Critical &amp; high</button>
+        <button data-tier="notable">Notable &amp; up</button>
+        <button data-tier="all">Everything</button>
+      </div>
+      <input id="search" type="search" placeholder="Search headlines, CVEs, vendors" autocomplete="off">
+    </div>
+    <div id="news-hero"></div>
+    <div class="columns">
+      <main id="stories"></main>
+      <aside>
+        <section class="panel">
+          <h2>Known exploited</h2>
+          <p class="note">Added to CISA's catalog in the last 30 days. These are being used in real attacks — patch before the due date.</p>
+          <input id="kev-search" type="search" placeholder="Filter by vendor or product" autocomplete="off">
+          <div class="scroll"><ol class="ledger" id="kev"></ol></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===================== Cyberattacks view ===================== -->
+  <div class="wrap" id="view-attacks" hidden>
+    <div class="toolbar">
+      <div class="filter">
+        <select id="attack-type"><option value="">All attack types</option></select>
+        <select id="attack-sector"><option value="">All sectors</option></select>
+        <label class="check"><input type="checkbox" id="attack-severe"> Serious only</label>
+      </div>
+      <input id="attack-search" type="search" placeholder="Search victims, groups, sectors" autocomplete="off">
+    </div>
+    <div id="attacks-hero"></div>
+    <div class="columns">
+      <main id="attacks"></main>
+      <aside>
+        <section class="panel">
+          <h2>Ransomware claims</h2>
+          <p class="note">Victims named on gang leak sites, <span id="rw-window">last 7 days</span>. These are criminals' claims, not confirmed breaches.</p>
+          <h3>Most active groups</h3>
+          <ul class="tally" id="rw-groups"></ul>
+          <div id="rw-sectors-wrap">
+            <h3>Most targeted sectors</h3>
+            <ul class="tally" id="rw-sectors"></ul>
+          </div>
+          <h3>Latest claims</h3>
+          <input id="rw-search" type="search" placeholder="Filter by victim, group, country" autocomplete="off">
+          <div class="scroll"><ol class="ledger" id="rw-claims"></ol></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p id="sources"></p>
+      <p>Collected with Scrapling from public feeds. Images belong to the linked publishers. Rankings come from keyword rules, not editorial judgement — read the original reporting before acting.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
